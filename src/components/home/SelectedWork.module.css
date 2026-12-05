@@ -25,7 +25,6 @@
   margin-bottom: 6px;
 }
 
-/* melon's work list: one centred column of 16:9 cards. */
 .track {
   display: flex;
   flex-direction: column;
@@ -36,9 +35,8 @@
 .card {
   position: relative;
   width: var(--col-w);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--ar, 16 / 9);
   flex: none;
-  will-change: transform;
 }
 
 .cardLink {
@@ -47,16 +45,7 @@
   display: block;
   overflow: clip;
   border-radius: 6px;
-  background: oklch(from var(--black) l c h / 0.9);
-}
-
-.image {
-  object-fit: cover;
-  transition: transform 0.8s var(--ease-reveal);
-}
-
-.card:hover .image {
-  transform: scale(1.04);
+  background: var(--black);
 }
 
 .caption {
@@ -71,7 +60,6 @@
   letter-spacing: -0.01em;
   font-size: 18px;
   line-height: 1;
-  will-change: opacity, translate;
 }
 
 .cardTitle {

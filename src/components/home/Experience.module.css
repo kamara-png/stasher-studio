@@ -16,8 +16,8 @@
 }
 
 .title {
-  font: 300 var(--f-title-size) / 0.86 var(--font);
-  letter-spacing: -0.05em;
+  --liquid-size: var(--f-title-size);
+  --liquid-lh: 0.86;
 }
 
 .body {
@@ -109,7 +109,7 @@
   }
 
   .title {
-    font-size: clamp(3rem, 15vw, 4.5rem);
+    --liquid-size: clamp(3rem, 15vw, 4.5rem);
   }
 
   .body {

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import LiquidHeading from "./LiquidHeading";
 import styles from "./Experience.module.css";
 
 const rows = [
@@ -50,14 +51,13 @@ export default function Experience() {
       aria-labelledby="experience-title"
     >
       <div className={styles.grid}>
-        <header
-          className={styles.head}
-          data-anim="up"
-          style={{ "--i": 0 } as CSSProperties}
-        >
-          <h2 className={styles.title} id="experience-title">
-            Experience
-          </h2>
+        <header className={styles.head}>
+          <LiquidHeading
+            as="h2"
+            id="experience-title"
+            text="Experience"
+            className={styles.title}
+          />
         </header>
 
         <div className={styles.body}>

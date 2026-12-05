@@ -29,16 +29,19 @@ const matrixValues = (blur: number, max: number) => {
 
 export default function LiquidHeading({
   text,
+  children,
   className = "",
   id,
   as: Tag = "h2",
 }: {
-  text: string;
+  text?: string;
+  children?: React.ReactNode;
   className?: string;
   id?: string;
-  as?: "h1" | "h2" | "h3";
+  as?: "h1" | "h2" | "h3" | "p";
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
+  const hasChildren = children != null;
 
   useEffect(() => {
     const el = ref.current;
@@ -111,9 +114,11 @@ export default function LiquidHeading({
     };
     const onLeave = () => setHot(null);
 
-    el.addEventListener("pointerenter", onPointer);
-    el.addEventListener("pointermove", onPointer);
-    el.addEventListener("pointerleave", onLeave);
+    if (chars.length) {
+      el.addEventListener("pointerenter", onPointer);
+      el.addEventListener("pointermove", onPointer);
+      el.addEventListener("pointerleave", onLeave);
+    }
 
     const cleanupHover = () => {
       el.removeEventListener("pointerenter", onPointer);
@@ -301,19 +306,21 @@ export default function LiquidHeading({
     <Tag
       ref={ref}
       id={id}
-      className={`${styles.title} ${className}`}
-      aria-label={text}
+      className={`${hasChildren ? styles.text : styles.title} ${className}`}
+      aria-label={hasChildren ? undefined : text}
     >
-      {text.split(" ").map((word, wordIndex) => (
-        <span key={word} className={styles.word} aria-hidden="true">
-          {Array.from(word).map((char, charIndex) => (
-            <span key={charIndex} className={styles.char}>
-              {char}
+      {hasChildren
+        ? children
+        : text?.split(" ").map((word, wordIndex) => (
+            <span key={word} className={styles.word} aria-hidden="true">
+              {Array.from(word).map((char, charIndex) => (
+                <span key={charIndex} className={styles.char}>
+                  {char}
+                </span>
+              ))}
+              {wordIndex < (text?.split(" ").length ?? 0) - 1 ? "\u00a0" : ""}
             </span>
           ))}
-          {wordIndex < text.split(" ").length - 1 ? "\u00a0" : ""}
-        </span>
-      ))}
     </Tag>
   );
 }

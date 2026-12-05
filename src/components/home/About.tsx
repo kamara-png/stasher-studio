@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import RollLink from "@/components/ui/RollLink";
+import LiquidHeading from "./LiquidHeading";
 import styles from "./About.module.css";
 
 const lede = [
@@ -46,11 +47,7 @@ export default function About() {
           About me
         </h2>
 
-        <p
-          className={styles.lede}
-          data-anim="line"
-          style={{ "--i": 0 } as CSSProperties}
-        >
+        <LiquidHeading as="p" className={styles.lede}>
           {lede.map((word, index) => (
             <span key={`${word}-${index}`}>
               <span className={styles.word}>{word}</span>{" "}
@@ -67,7 +64,7 @@ export default function About() {
               )}
             </span>
           ))}
-        </p>
+        </LiquidHeading>
 
         <div className={styles.body}>
           <p data-anim="line" style={{ "--i": 1 } as CSSProperties}>

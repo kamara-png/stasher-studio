@@ -1,10 +1,18 @@
 .title {
   --liquid-from: #a78bfa;
   margin: 0;
-  color: var(--ink);
-  font: 300 clamp(3rem, 8vw, 8rem) / .92 var(--font);
-  letter-spacing: -.05em;
+  font: var(--liquid-weight, 300) var(--liquid-size, clamp(3rem, 8vw, 8rem)) /
+    var(--liquid-lh, .92) var(--font);
+  letter-spacing: var(--liquid-ls, -.05em);
   text-wrap: balance;
+  will-change: filter;
+}
+
+/* Children mode: keeps the caller's typography and only runs the liquid
+   filter, so it can wrap rich text (e.g. the About lede with its face). */
+.text {
+  --liquid-from: #a78bfa;
+  margin: 0;
   will-change: filter;
 }
 
@@ -29,7 +37,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .title {
+  .title,
+  .text {
     will-change: auto;
   }
 }

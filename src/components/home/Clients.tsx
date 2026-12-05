@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import LiquidHeading from "./LiquidHeading";
 import styles from "./Clients.module.css";
 
 const clients = [
@@ -55,14 +56,12 @@ export default function Clients() {
       aria-labelledby="clients-title"
     >
       <div className={`${styles.grid} ${styles.head}`}>
-        <h2
-          className={styles.title}
+        <LiquidHeading
+          as="h2"
           id="clients-title"
-          data-anim="up"
-          style={{ "--i": 0 } as CSSProperties}
-        >
-          Clients
-        </h2>
+          text="Clients"
+          className={styles.title}
+        />
         <p
           className={styles.note}
           data-anim="line"
@@ -74,7 +73,7 @@ export default function Clients() {
       </div>
 
       <div className={styles.grid}>
-        <ul className={styles.list}>
+        <ul className={`${styles.list} ${styles.clientsList}`} data-fx-cl="">
           {clients.map((client, index) => (
             <li
               className={styles.cell}
@@ -83,7 +82,7 @@ export default function Clients() {
               data-anim="cell"
               style={{ "--i": index } as CSSProperties}
             >
-              <div className={styles.inner}>
+              <div className={styles.inner} data-fx-cl-in="">
                 <span className={styles.mark} aria-hidden="true">
                   <Image
                     className={styles.logo}
