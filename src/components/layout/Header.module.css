@@ -1,0 +1,151 @@
+.topbar {
+  position: fixed;
+  z-index: 10;
+  top: 22px;
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.blend {
+  mix-blend-mode: difference;
+}
+
+@supports (animation-timeline: scroll()) {
+  .blend {
+    mix-blend-mode: normal;
+    animation: blend linear forwards;
+    animation-timeline: scroll(root);
+    animation-range: calc(var(--atf-hero) - 96px) 100%;
+  }
+}
+
+@keyframes blend {
+  0%, to {
+    mix-blend-mode: difference;
+  }
+}
+
+.logo {
+  display: block;
+  line-height: 0;
+  transform-origin: 0 50%;
+  transition: transform .45s var(--ease-reveal);
+}
+
+.logo img {
+  display: block;
+  width: 150px;
+  height: 68px;
+}
+
+.logoActive {
+  animation: logoPress .55s var(--ease-reveal) both;
+}
+
+@keyframes logoPress {
+  0% { transform: scale(1); }
+  22% { transform: scale(.86) translateY(3px); }
+  55% { transform: scale(1.18) translateY(-2px); }
+  100% { transform: scale(1); }
+}
+
+/* Melon-style burn: the incoming page is held invisible while the blocky
+   clip-path reveal (driven in JS) spreads out from the logo click point. */
+:global(html.ptx-burn)::view-transition-group(root) {
+  animation: none;
+}
+
+:global(html.ptx-burn)::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+:global(html.ptx-burn)::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: ptxHold 6s step-end both;
+}
+
+@keyframes ptxHold {
+  0%, to { clip-path: inset(50%); }
+}
+
+:global(.ptx),
+:global(.ptx-bt-layer) {
+  z-index: 400;
+  pointer-events: none;
+  contain: strict;
+  position: fixed;
+  inset: 0;
+}
+
+:global(.ptx.is-blocking) {
+  pointer-events: auto;
+  cursor: progress;
+}
+
+:global(.ptx > canvas),
+:global(.ptx-bt-layer > canvas) {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.nav {
+  display: flex;
+  gap: 50px;
+  padding-top: 13px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+
+.link {
+  --u-y: .22em;
+  display: block;
+  margin: -.7em 0 -.45em;
+  padding: .7em 0 .45em;
+}
+
+.link[aria-current="page"]::after {
+  transform-origin: 0;
+  transform: scaleX(1);
+}
+
+@media (max-width: 809.98px) {
+  .topbar {
+    top: 16px;
+  }
+
+  .logo {
+    margin: -5px -8px -4px;
+    padding: 5px 8px 4px;
+  }
+
+  .logo img {
+    width: 104px;
+    height: 47px;
+  }
+
+  .nav {
+    gap: 18px;
+    padding-top: 10px;
+    font-size: 15px;
+  }
+
+  .link {
+    --u-y: calc(15px - .23em);
+    margin: -14px -9px -15px;
+    padding: 14px 9px 15px;
+  }
+}

@@ -1,0 +1,35 @@
+.title {
+  --liquid-from: #a78bfa;
+  margin: 0;
+  color: var(--ink);
+  font: 300 clamp(3rem, 8vw, 8rem) / .92 var(--font);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  will-change: filter;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.locked .char {
+  width: var(--ts-w);
+  white-space: pre;
+  justify-content: center;
+  line-height: 0;
+  display: inline-flex;
+}
+
+/* The display-face swap melon applies to the character under the pointer. */
+.char.alt {
+  font-family: var(--font-display);
+  font-synthesis: none;
+  font-weight: 400;
+  font-size: calc(1em * var(--ts-fit, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title {
+    will-change: auto;
+  }
+}

@@ -1,0 +1,120 @@
+.section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(80px, 10vw, 160px) var(--gutter) clamp(96px, 12vw, 180px);
+  background: var(--f-bg);
+  color: var(--f-fg);
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--f-gap);
+  align-items: end;
+  margin-bottom: clamp(40px, 6vw, 88px);
+}
+
+.title {
+  grid-column: 1 / 9;
+}
+
+.intro {
+  grid-column: 9 / -1;
+  max-width: 24em;
+  padding-bottom: .5em;
+  font: 300 clamp(15px, 1.3vw, 19px) / 1.4 var(--font);
+  color: var(--f-fg2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px) var(--f-gap);
+}
+
+.card {
+  min-width: 0;
+}
+
+.thumb {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: oklch(from var(--black) l c h / .9);
+  border: 1px solid var(--f-rule);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform .8s var(--ease-reveal), filter .8s var(--ease-reveal);
+  filter: saturate(.85);
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+  filter: saturate(1.1);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: var(--cap-gap);
+}
+
+.cardTitle {
+  font: 400 clamp(20px, 2vw, 30px) / 1.1 var(--font);
+  letter-spacing: -.025em;
+}
+
+.meta {
+  display: flex;
+  gap: clamp(12px, 2vw, 32px);
+  flex-shrink: 0;
+  font: var(--f-mono);
+  color: var(--f-fg2);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(48px, 7vw, 104px);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--f-rule);
+  font: var(--f-mono);
+  letter-spacing: .04em;
+  transition: border-color .3s var(--appear-ease), color .3s var(--appear-ease);
+}
+
+.more:hover {
+  color: var(--liquid-pink);
+  border-color: var(--liquid-pink);
+}
+
+@media (max-width: 809.98px) {
+  .heading {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--cap-gap);
+  }
+
+  .title,
+  .intro {
+    grid-column: 1;
+  }
+
+  .intro {
+    max-width: 32em;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .caption {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

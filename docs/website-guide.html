@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>STASHER STUDIO — Website Field Guide</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 17mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1d1530;
+    font-size: 10.2pt;
+    line-height: 1.52;
+    margin: 0;
+  }
+  h1, h2, h3 { color: #3b0d6e; margin: 0 0 3mm; line-height: 1.15; }
+  h1 { font-size: 25pt; letter-spacing: -.5pt; }
+  h2 { font-size: 16pt; }
+  h3 { font-size: 11.5pt; margin-top: 5mm; }
+  p { margin: 0 0 3mm; }
+  a { color: #6d28d9; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f0e9ff; padding: 0 1.2mm; border-radius: 1mm; color: #4c1d95; }
+  pre { background: #150a29; color: #eadcff; padding: 4mm 5mm; border-radius: 2mm; font-family: Consolas, "Courier New", monospace; font-size: 8.1pt; line-height: 1.42; white-space: pre-wrap; margin: 0 0 4mm; }
+  pre .c { color: #9d8bbd; }
+  pre .k { color: #c4b5fd; }
+  pre .s { color: #86efac; }
+  section { break-before: page; }
+  .cover {
+    break-after: page;
+    height: 262mm;
+    border-radius: 8mm;
+    background:
+      radial-gradient(120% 80% at 15% 8%, rgba(192,132,252,.55), transparent 55%),
+      linear-gradient(165deg, #2b0a4d 0%, #5b21b6 48%, #0d0018 100%);
+    color: #fff;
+    padding: 26mm 20mm;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover .eyebrow { font-size: 9pt; letter-spacing: 3pt; text-transform: uppercase; color: #d8b4fe; }
+  .cover h1 { color: #fff; font-size: 34pt; margin-top: 16mm; }
+  .cover .sub { font-size: 13pt; color: #e9d5ff; max-width: 145mm; }
+  .cover .rule { height: 1mm; width: 45mm; background: #c084fc; margin: 12mm 0; }
+  .cover .meta { font-size: 9.5pt; color: #ddd6fe; line-height: 1.8; }
+  .cover .contents { margin-top: 14mm; }
+  .cover .contents div { font-size: 10pt; padding: 1.6mm 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .cover .contents b { color: #c084fc; display: inline-block; width: 12mm; }
+  .cover svg { position: absolute; right: -18mm; bottom: 6mm; width: 130mm; opacity: .5; }
+  .tagline { color: #6d28d9; font-weight: 600; font-size: 11pt; }
+  .lead { font-size: 11pt; color: #4b3b66; }
+  .cards { display: flex; gap: 4mm; margin: 5mm 0; }
+  .card { flex: 1; background: #f5f0ff; border: 1px solid #ddd0f7; border-radius: 2mm; padding: 4mm; }
+  .card b { display: block; color: #5b21b6; font-size: 10pt; margin-bottom: 1.5mm; }
+  .card span { font-size: 8.8pt; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
+  figure img { width: 78%; border-radius: 2mm; border: 1px solid #cfc0ee; display: block; margin: 0 auto; }
+  figcaption { font-size: 8.4pt; color: #6b5b86; margin-top: 1.5mm; text-align: center; }
+  svg.diagram { width: 100%; height: auto; display: block; margin: 4mm 0 5mm; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 8.9pt; }
+  tr { break-inside: avoid; }
+  th { background: #5b21b6; color: #fff; text-align: left; padding: 2.4mm 3mm; font-weight: 600; }
+  td { padding: 2.2mm 3mm; border-bottom: 1px solid #e6ddf8; vertical-align: top; }
+  tr:nth-child(even) td { background: #faf7ff; }
+  .note { border-left: 1.5mm solid #8b5cf6; background: #f6f1ff; padding: 3mm 4mm; margin: 4mm 0; border-radius: 0 2mm 2mm 0; font-size: 9.2pt; }
+  .warn { border-left-color: #f59e0b; background: #fff8ec; }
+  .ok { border-left-color: #10b981; background: #eefbf5; }
+  ol, ul { margin: 2mm 0 4mm; padding-left: 7mm; }
+  li { margin-bottom: 1.6mm; }
+  .steps li { margin-bottom: 3mm; }
+  .small { font-size: 8.5pt; color: #6b5b86; }
+  .footer { margin-top: 8mm; border-top: 1px solid #d9cff0; padding-top: 3mm; font-size: 8pt; color: #83769e; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="eyebrow">Field guide · v1.0</div>
+  <h1>STASHER STUDIO<br/>Website Handbook</h1>
+  <div class="rule"></div>
+  <div class="sub">A visual map of the site: how it is built, where every file lives, what to edit for each change, and exactly how to add new pages.</div>
+
+  <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc" stop-opacity=".85"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".2"/></linearGradient></defs>
+    <path d="M0 95 Q50 45 100 90 T200 85 T300 90 T400 70 L400 160 L0 160Z" fill="url(#wg)"/>
+    <path d="M0 115 Q60 70 120 110 T240 105 T360 110 T400 95" fill="none" stroke="#e9d5ff" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M0 132 Q70 95 140 128 T280 122 T400 118" fill="none" stroke="#e9d5ff" stroke-opacity=".35" stroke-width="2"/>
+  </svg>
+
+  <div class="contents">
+    <div><b>01</b> What you are looking at &amp; live screenshots</div>
+    <div><b>02</b> Architecture &amp; the hero layer stack</div>
+    <div><b>03</b> The complete file &amp; asset map</div>
+    <div><b>04</b> "I want to change…" — edit lookup table</div>
+    <div><b>05</b> Component-by-component reference</div>
+    <div><b>06</b> How to add a new page (and fix the nav links)</div>
+    <div><b>07</b> Run, verify &amp; troubleshooting</div>
+  </div>
+
+  <div class="meta" style="position:absolute;bottom:22mm;left:20mm">
+    Project: C:\Users\tron\Desktop\stasher-studio<br/>
+    Stack: Next.js 16.5 · React 19.3 · TypeScript 5 · CSS Modules · Tailwind 4<br/>
+    Prepared: December 2026
+  </div>
+</div>
+
+<!-- ============ 01 OVERVIEW ============ -->
+<section>
+  <h2>01 · What you are looking at</h2>
+  <p class="lead">One-page portfolio landing site. A fixed, transparent header floats over a full-viewport animated hero: a huge masked STASH wordmark, a flowing purple "water" field, and a single statement line. Everything below the hero is currently empty space reserved for future content.</p>
+
+  <div class="cards">
+    <div class="card"><b>Hero</b><span>Wave animation + masked STASH wordmark + materialize-on-refresh.</span></div>
+    <div class="card"><b>Header</b><span>Fixed nav. Clicking the logo burns in and returns home.</span></div>
+    <div class="card"><b>Theme</b><span>All colours, fonts and spacing live in two CSS files.</span></div>
+  </div>
+
+  <h3>The live homepage — two moments of the animation</h3>
+  <figure>
+    <img src="assets/01-hero-desktop.png" alt="Homepage hero, frame one" />
+    <figcaption>Frame 1 — violet water field with the wavy lower edge, masked STASH wordmark and statement.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/02-hero-animated.png" alt="Homepage hero, frame two" />
+    <figcaption>Frame 2 — a few seconds later. The blobs, ripples and bottom wave have all drifted; nothing is static.</figcaption>
+  </figure>
+
+  <div class="note">These screenshots were captured from <code>localhost:3000</code> at 1234 × 680. The 1/4-resolution canvas is upscaled and blurred, which is why the field looks soft rather than pixelated.</div>
+
+  <div class="footer"><span>STASHER STUDIO · Website Handbook</span><span>01</span></div>
+</section>
+
+<!-- ============ 02 ARCHITECTURE ============ -->
+<section>
+  <h2>02 · Architecture &amp; the hero layer stack</h2>
+  <p>Every request renders through the root layout. The page is deliberately tiny: it places the hero, then adds a tall spacer so the page can scroll.</p>
+
+  <svg class="diagram" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#8b5cf6"/></marker>
+    </defs>
+    <g font-family="Segoe UI, Arial" font-size="12">
+      <rect x="10" y="15" width="160" height="52" rx="8" fill="#ede9fe" stroke="#8b5cf6"/><text x="90" y="38" text-anchor="middle" font-weight="bold" fill="#4c1d95">Browser</text><text x="90" y="55" text-anchor="middle" fill="#6b5b86">localhost:3000</text>
+      <rect x="255" y="15" width="190" height="52" rx="8" fill="#ddd6fe" stroke="#7c3aed"/><text x="350" y="38" text-anchor="middle" font-weight="bold" fill="#4c1d95">App Router</text><text x="350" y="55" text-anchor="middle" fill="#6b5b86">src/app/layout.tsx</text>
+      <rect x="530" y="15" width="160" height="52" rx="8" fill="#ede9fe" stroke="#8b5cf6"/><text x="610" y="38" text-anchor="middle" font-weight="bold" fill="#4c1d95">src/app/page.tsx</text><text x="610" y="55" text-anchor="middle" fill="#6b5b86">Home route  /</text>
+      <line x1="170" y1="41" x2="250" y2="41" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="445" y1="41" x2="525" y2="41" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar)"/>
+
+      <rect x="230" y="110" width="240" height="48" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/><text x="350" y="132" text-anchor="middle" font-weight="bold" fill="#4c1d95">Header.tsx</text><text x="350" y="148" text-anchor="middle" fill="#6b5b86">fixed nav · burn transition</text>
+      <rect x="530" y="110" width="160" height="48" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/><text x="610" y="132" text-anchor="middle" font-weight="bold" fill="#4c1d95">Hero.tsx</text><text x="610" y="148" text-anchor="middle" fill="#6b5b86">section#hero</text>
+      <line x1="350" y1="67" x2="350" y2="105" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="610" y1="67" x2="610" y2="105" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar)"/>
+
+      <rect x="470" y="200" width="220" height="48" rx="8" fill="#ede9fe" stroke="#8b5cf6"/><text x="580" y="222" text-anchor="middle" font-weight="bold" fill="#4c1d95">FluidBackground.tsx</text><text x="580" y="238" text-anchor="middle" fill="#6b5b86">canvas 2D · requestAnimationFrame</text>
+      <line x1="610" y1="158" x2="590" y2="196" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar)"/>
+
+      <rect x="20" y="200" width="370" height="78" rx="8" fill="#faf7ff" stroke="#c4b5fd"/>
+      <text x="36" y="224" font-weight="bold" fill="#4c1d95">Shared styling &amp; assets</text>
+      <text x="36" y="245" fill="#6b5b86">tokens.css → colours, fonts, spacing, hero height</text>
+      <text x="36" y="262" fill="#6b5b86">globals.css → reset, body background, selection</text>
+      <text x="36" y="276" fill="#6b5b86">public/ → logos, SVG masks, portfolio imagery</text>
+    </g>
+  </svg>
+
+  <h3>Hero stacking order (back → front)</h3>
+  <p>The reverse <code>z-index</code> is intentional: <code>.inner</code> creates an isolated stacking context, so the canvas at <code>-1</code> still paints above the element's own background but behind every piece of content.</p>
+
+  <svg class="diagram" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+    <g font-family="Segoe UI, Arial" font-size="12">
+      <rect x="40" y="10" width="620" height="34" rx="6" fill="#e0e7ff" stroke="#6366f1"/><text x="56" y="32" fill="#312e81"><tspan font-weight="bold">z 5 · .tagBox / .tag / .statement</tspan> — the statement line</text>
+      <rect x="60" y="54" width="600" height="34" rx="6" fill="#e9e2fb" stroke="#8b5cf6"/><text x="76" y="76" fill="#4c1d95"><tspan font-weight="bold">z 2 · .fade</tspan> — bottom gradient, driven by --hero-fade</text>
+      <rect x="80" y="98" width="560" height="34" rx="6" fill="#f0eafd" stroke="#a78bfa"/><text x="96" y="120" fill="#4c1d95"><tspan font-weight="bold">z 1 · .logoBlend + .silhouette</tspan> — masked STASH wordmark, blend modes</text>
+      <rect x="100" y="142" width="520" height="34" rx="6" fill="#f7f3fe" stroke="#c4b5fd"/><text x="116" y="164" fill="#4c1d95"><tspan font-weight="bold">z 0 · .gradient / .wave</tspan> — transparent spacer (old hero image removed)</text>
+      <rect x="120" y="186" width="480" height="34" rx="6" fill="#fbf9ff" stroke="#ddd6fe"/><text x="136" y="208" fill="#4c1d95"><tspan font-weight="bold">z -1 · canvas</tspan> — FluidBackground, blurred + slightly transparent</text>
+      <rect x="140" y="224" width="440" height="22" rx="5" fill="#f3efff" stroke="#e9d5ff"/><text x="360" y="239" text-anchor="middle" fill="#6b5b86">.inner — background #0d0018 · isolation: isolate · overflow: clip</text>
+    </g>
+  </svg>
+
+  <div class="note ok">The old static hero image is no longer displayed. The two WebP files still exist in <code>public/brand/</code> if you ever want them back — just restore the <code>background</code> on <code>.gradient</code> in <code>Hero.module.css</code>.</div>
+
+  <div class="footer"><span>STASHER STUDIO · Website Handbook</span><span>02</span></div>
+</section>
+
+<!-- ============ 03 FILE MAP ============ -->
+<section>
+  <h2>03 · The complete file &amp; asset map</h2>
+  <p>Only nine source files drive the entire visible site. Everything in <code>public/media</code> is ready-to-use imagery that is not yet wired into a page.</p>
+
+  <svg class="diagram" viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg">
+    <g font-family="Consolas, monospace" font-size="10.5">
+      <rect x="10" y="8" width="740" height="374" rx="10" fill="#fbf9ff" stroke="#c4b5fd"/>
+      <text x="28" y="32" fill="#4c1d95" font-weight="bold">stasher-studio/</text>
+      <text x="48" y="56" fill="#6b5b86">├── package.json — scripts, versions</text>
+      <text x="48" y="78" fill="#6b5b86">├── next.config.ts / tsconfig.json</text>
+      <text x="48" y="100" fill="#6b5b86">├── AGENTS.md — Next dev rules (leave it)</text>
+      <text x="48" y="126" fill="#4c1d95" font-weight="bold">├── src/</text>
+      <text x="72" y="148" fill="#6b5b86">├── app/</text>
+      <text x="96" y="170" fill="#7c3aed">│   ├── layout.tsx — shell, metadata, fonts</text>
+      <text x="96" y="192" fill="#7c3aed">│   ├── page.tsx — HOME: &lt;Hero /&gt;</text>
+      <text x="96" y="214" fill="#9ca3af">│   └── globals.css — unused leftover</text>
+      <text x="72" y="240" fill="#6b5b86">├── components/</text>
+      <text x="96" y="262" fill="#7c3aed">│   ├── home/Hero.tsx + .module.css</text>
+      <text x="96" y="284" fill="#7c3aed">│   ├── layout/Header.tsx + .module.css</text>
+      <text x="96" y="306" fill="#7c3aed">│   └── effects/FluidBackground.tsx</text>
+      <text x="72" y="332" fill="#7c3aed">└── styles/tokens.css + globals.css</text>
+      <text x="400" y="126" fill="#4c1d95" font-weight="bold">public/</text>
+      <text x="420" y="148" fill="#6b5b86">├── brand/ — logo, mask, unused stills</text>
+      <text x="420" y="170" fill="#6b5b86">├── fonts/ — 6 woff2 files</text>
+      <text x="420" y="192" fill="#6b5b86">├── media/categories/ — posters, logos…</text>
+      <text x="420" y="214" fill="#6b5b86">├── media/portfolio/ — tools, clients…</text>
+      <text x="420" y="236" fill="#6b5b86">└── media/home/ — experience tiles</text>
+      <text x="400" y="290" fill="#9ca3af">docs/</text>
+      <text x="420" y="312" fill="#9ca3af">├── website-guide.html (source)</text>
+      <text x="420" y="334" fill="#9ca3af">└── assets/*.png (screenshots)</text>
+      <text x="400" y="360" fill="#6b5b86">PDF: STASHER-Studio-Website-Handbook.pdf</text>
+    </g>
+  </svg>
+
+  <h3>What each source file owns</h3>
+  <table>
+    <tr><th>File</th><th>Responsibility</th><th>Typical edit</th></tr>
+    <tr><td><code>src/app/layout.tsx</code></td><td>Global shell, metadata, Typekit + Geist Mono, renders Header and <code>&lt;main id="main"&gt;</code></td><td>Site title/description, fonts, global providers</td></tr>
+    <tr><td><code>src/app/page.tsx</code></td><td>Home route. Renders <code>&lt;Hero /&gt;</code> plus a 120vh spacer</td><td>Add sections to the homepage</td></tr>
+    <tr><td><code>src/components/home/Hero.tsx</code></td><td>Hero DOM: canvas, wordmark, silhouette, gradient, fade, statement</td><td>Add/remove hero elements or text</td></tr>
+    <tr><td><code>Hero.module.css</code></td><td>Hero layout, wordmark mask, layer stacking, materialize animation, mobile rules</td><td>Wordmark size/colour, animation, fade, z-order</td></tr>
+    <tr><td><code>src/components/layout/Header.tsx</code></td><td>Logo link + burn page transition + nav links</td><td>Nav items, logo destination, transition</td></tr>
+    <tr><td><code>Header.module.css</code></td><td>Fixed bar, blend mode, logo size/press, view-transition CSS</td><td>Logo size, nav spacing, mobile header</td></tr>
+    <tr><td><code>src/components/effects/FluidBackground.tsx</code></td><td>The animated canvas field</td><td>Colours, speed, waves, blur, transparency</td></tr>
+    <tr><td><code>src/styles/tokens.css</code></td><td>CSS variables: palette, fonts, gutters, hero height, easings</td><td>Global colour/type/spacing changes</td></tr>
+    <tr><td><code>src/styles/globals.css</code></td><td>Reset, body colour/font, selection colour</td><td>Global base styles</td></tr>
+  </table>
+
+  <div class="footer"><span>STASHER STUDIO · Website Handbook</span><span>03</span></div>
+</section>
+
+<!-- ============ 04 EDIT LOOKUP ============ -->
+<section>
+  <h2>04 · "I want to change…" — edit lookup</h2>
+  <p>Find the outcome on the left, open the file in the middle, change the thing on the right. Line numbers refer to the version shipped with this guide.</p>
+
+  <table>
+    <tr><th>I want to…</th><th>Open</th><th>Change</th></tr>
+    <tr><td>Change the purple palette</td><td><code>FluidBackground.tsx</code> L11–17<br/><code>tokens.css</code> L2–6</td><td><code>COLORS</code> RGB triples; <code>--black</code>, <code>--red</code>, <code>--liquid-pink</code></td></tr>
+    <tr><td>Make the water faster / slower</td><td><code>FluidBackground.tsx</code> L74</td><td>The <code>0.32</code> multiplier on <code>t</code></td></tr>
+    <tr><td>Make the bottom wave bigger</td><td><code>FluidBackground.tsx</code> L102–106</td><td>Amplitudes <code>0.09 / 0.045 / 0.02</code></td></tr>
+    <tr><td>Make the edge softer / harder</td><td><code>FluidBackground.tsx</code> L~175</td><td><code>smoothstep(edge - 0.2, edge + 0.2, …)</code></td></tr>
+    <tr><td>More / less blur &amp; transparency</td><td><code>FluidBackground.tsx</code> bottom style block</td><td><code>filter: blur(5px)</code>, <code>opacity: .94</code>, <code>scale(1.03)</code></td></tr>
+    <tr><td>Change rendering resolution</td><td><code>FluidBackground.tsx</code> L41</td><td><code>SCALE = 4</code> (higher = faster, softer)</td></tr>
+    <tr><td>Change the STASH wordmark look</td><td><code>Hero.module.css</code> <code>.wordmark</code></td><td>The radial gradient / mask asset path</td></tr>
+    <tr><td>Change the materialize zoom</td><td><code>Hero.module.css</code> <code>@keyframes materialize</code></td><td><code>scale(.94)</code> start value and blur amounts</td></tr>
+    <tr><td>Move / resize the wordmark</td><td><code>Hero.module.css</code> <code>--wm-top</code>, <code>--wm-ratio</code>, <code>.logoBlend</code></td><td>Custom properties at the top of <code>.hero</code></td></tr>
+    <tr><td>Change the statement text</td><td><code>Hero.tsx</code> <code>.statement</code></td><td>The paragraph text (and <code>.statement</code> type styles)</td></tr>
+    <tr><td>Change logo size</td><td><code>Header.module.css</code> <code>.logo img</code></td><td><code>width/height</code> — also update the Image props in <code>Header.tsx</code></td></tr>
+    <tr><td>Change nav links or labels</td><td><code>Header.tsx</code> <code>&lt;nav&gt;</code></td><td>The three <code>&lt;Link&gt;</code> items</td></tr>
+    <tr><td>Change the click-to-home animation</td><td><code>Header.tsx</code> <code>burnPath()</code> + handler<br/><code>Header.module.css</code> <code>ptx-burn</code></td><td>Grid <code>cell</code>, duration <code>1100</code>, keyframes count</td></tr>
+    <tr><td>Change page title / SEO text</td><td><code>src/app/layout.tsx</code> <code>metadata</code></td><td><code>title</code>, <code>description</code>, <code>metadataBase</code></td></tr>
+    <tr><td>Change fonts</td><td><code>layout.tsx</code> + <code>tokens.css</code></td><td><code>Geist_Mono</code> import, <code>--font*</code> variables</td></tr>
+    <tr><td>Replace/add imagery</td><td><code>public/</code></td><td>Drop files in; reference as <code>/media/…</code> or <code>/brand/…</code></td></tr>
+    <tr><td>Add a whole new page</td><td><code>src/app/</code> + <code>Header.tsx</code></td><td>See section 06</td></tr>
+  </table>
+
+  <div class="note warn"><b>Note:</b> <code>src/app/globals.css</code> and <code>src/styles/gloabal.css</code> (typo) are unused leftovers. The live global styles are <code>src/styles/globals.css</code>, imported by <code>layout.tsx</code>.</div>
+
+  <div class="footer"><span>STASHER STUDIO · Website Handbook</span><span>04</span></div>
+</section>
+
+<!-- ============ 05 COMPONENTS ============ -->
+<section>
+  <h2>05 · Component reference</h2>
+
+  <h3>A. FluidBackground.tsx — the water field</h3>
+  <p>A client component. It draws into an off-screen canvas at 1/4 resolution, then upscales with smoothing. Each pixel blends five orbiting colours using inverse-distance weighting — the same technique as melon.studio's shader — with ripples, distortion, swirl, and a wavy fade at the bottom.</p>
+  <pre><span class="c">// the palette — edit these five RGB triples to recolour the hero</span>
+<span class="k">const</span> COLORS = [
+  [76, 29, 149],   <span class="c">// deep violet</span>
+  [109, 40, 217],  <span class="c">// violet</span>
+  [139, 92, 246],  <span class="c">// medium violet</span>
+  [168, 85, 247],  <span class="c">// purple</span>
+  [91, 33, 182],   <span class="c">// dark violet</span>
+];
+
+<span class="k">const</span> SCALE = 4;        <span class="c">// render resolution divisor</span>
+<span class="k">const</span> t = 0.32 * (time * 0.001 + 41.5);  <span class="c">// speed</span>
+<span class="k">const</span> distortion = 0.1; <span class="k">const</span> swirl = 0.11;
+
+<span class="c">// wavy end of the water (three sine components)</span>
+edges[px] = 0.66 + 0.09*sin(ux*PI*2 + t*0.5)
+                + 0.045*sin(ux*PI*5 - t*0.4)
+                + 0.02*sin(ux*PI*9 + t*0.7);</pre>
+
+  <svg class="diagram" viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#8b5cf6"/></marker></defs>
+    <g font-family="Segoe UI, Arial" font-size="10.5">
+      <rect x="8" y="18" width="105" height="46" rx="6" fill="#ede9fe" stroke="#8b5cf6"/><text x="60" y="38" text-anchor="middle" fill="#4c1d95" font-weight="bold">time (ms)</text><text x="60" y="53" text-anchor="middle" fill="#6b5b86">→ t</text>
+      <rect x="128" y="18" width="120" height="46" rx="6" fill="#f5f3ff" stroke="#a78bfa"/><text x="188" y="38" text-anchor="middle" fill="#4c1d95" font-weight="bold">ripples + swirl</text><text x="188" y="53" text-anchor="middle" fill="#6b5b86">warp the UV</text>
+      <rect x="263" y="18" width="125" height="46" rx="6" fill="#f5f3ff" stroke="#a78bfa"/><text x="325" y="38" text-anchor="middle" fill="#4c1d95" font-weight="bold">5 moving points</text><text x="325" y="53" text-anchor="middle" fill="#6b5b86">weighted colour</text>
+      <rect x="403" y="18" width="120" height="46" rx="6" fill="#f5f3ff" stroke="#a78bfa"/><text x="463" y="38" text-anchor="middle" fill="#4c1d95" font-weight="bold">wavy fade + rim</text><text x="463" y="53" text-anchor="middle" fill="#6b5b86">blend to base</text>
+      <rect x="538" y="18" width="150" height="46" rx="6" fill="#ddd6fe" stroke="#7c3aed"/><text x="613" y="38" text-anchor="middle" fill="#4c1d95" font-weight="bold">blur · opacity · scale</text><text x="613" y="53" text-anchor="middle" fill="#6b5b86">CSS finish</text>
+      <line x1="113" y1="41" x2="123" y2="41" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="248" y1="41" x2="258" y2="41" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="388" y1="41" x2="398" y2="41" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="523" y1="41" x2="533" y2="41" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar2)"/>
+      <text x="350" y="105" text-anchor="middle" fill="#6b5b86">Every frame is recomputed on a small canvas, upscaled, then composited behind the wordmark.</text>
+      <text x="350" y="130" text-anchor="middle" fill="#6b5b86">Cleanup on unmount cancels the RAF loop and disconnects the ResizeObserver.</text>
+    </g>
+  </svg>
+
+  <h3>B. Hero.tsx + Hero.module.css — the stage</h3>
+  <pre>&lt;section className={styles.hero} id="hero"&gt;
+  &lt;div className={styles.inner}&gt;
+    &lt;<span class="k">FluidBackground</span> /&gt;            <span class="c">// z -1 · animated water</span>
+    &lt;div className={styles.logoBlend}&gt;    <span class="c">// z 1 · materializes on load</span>
+      &lt;div className={styles.wordmark} /&gt;
+    &lt;/div&gt;
+    &lt;div className={styles.silhouette} /&gt;
+    &lt;div className={styles.gradient}&gt;…&lt;/div&gt;  <span class="c">// transparent</span>
+  &lt;/div&gt;
+  &lt;div className={styles.fade} /&gt;
+&lt;/section&gt;
+&lt;div className={styles.tagBox}&gt; … statement … &lt;/div&gt;</pre>
+  <p>The giant STASH shape is not text — it is a <code>mask</code> from <code>/brand/melon-gradient-tlo.svg</code> filled with a cyan→teal radial gradient, blended with <code>color-dodge</code>. The silhouette reuses the same mask with <code>darken</code>. Change the mask file to change the wordmark shape.</p>
+
+  <h3>C. Header.tsx — navigation &amp; the burn transition</h3>
+  <p>The logo is a <code>&lt;Link href="/"&gt;</code> with a custom click handler. It records the click coordinates, adds <code>ptx-burn</code> to <code>&lt;html&gt;</code>, and starts a View Transition whose incoming page is revealed by a blocky polygon clip-path expanding from the click point (~1.1s). Reduced-motion users get an instant navigation. Nav links: <code>/work</code>, <code>/about</code>, <code>/contact</code>.</p>
+
+  <div class="footer"><span>STASHER STUDIO · Website Handbook</span><span>05</span></div>
+</section>
+
+<!-- ============ 06 ADD A PAGE ============ -->
+<section>
+  <h2>06 · How to add a new page</h2>
+  <div class="note warn"><b>Important right now:</b> the header links to <code>/work</code>, <code>/about</code> and <code>/contact</code>, but none of those route files exist yet — all three return <b>404</b>. Only <code>/</code> is live. The steps below fix that.</div>
+
+  <h3>Using the App Router (recommended)</h3>
+  <ol class="steps">
+    <li>Create a folder and a <code>page.tsx</code> inside it: <code>src/app/about/page.tsx</code>. The folder name becomes the URL — <code>/about</code>.</li>
+    <li>Export a default component from that file. A minimal page:
+      <pre>export default function About() {
+  return (
+    &lt;main className="…"&gt;
+      &lt;h1&gt;About the studio&lt;/h1&gt;
+      &lt;p&gt;Your copy here.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</pre>
+    </li>
+    <li>Add a private CSS module next to it — <code>src/app/about/about.module.css</code> — and import it as <code>import styles from "./about.module.css"</code>. This keeps styles scoped to the page.</li>
+    <li>The header link already points to <code>/about</code>, so nothing else is needed. For a brand-new route, add a <code>&lt;Link href="/new-page"&gt;</code> in <code>Header.tsx</code>.</li>
+    <li>Add imagery to <code>public/media/…</code> and reference it with a root-relative path: <code>/media/categories/posters/01-damaged-goods.webp</code>, or via <code>next/image</code>.</li>
+    <li>Visit <code>http://localhost:3000/about</code>. The dev server hot-reloads automatically — no restart needed for new files.</li>
+  </ol>
+
+  <svg class="diagram" viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#8b5cf6"/></marker></defs>
+    <g font-family="Segoe UI, Arial" font-size="11">
+      <rect x="8" y="25" width="140" height="58" rx="7" fill="#ede9fe" stroke="#8b5cf6"/><text x="78" y="49" text-anchor="middle" fill="#4c1d95" font-weight="bold">1. create folder</text><text x="78" y="67" text-anchor="middle" fill="#6b5b86">src/app/about/</text>
+      <rect x="185" y="25" width="145" height="58" rx="7" fill="#f5f3ff" stroke="#a78bfa"/><text x="257" y="49" text-anchor="middle" fill="#4c1d95" font-weight="bold">2. page.tsx</text><text x="257" y="67" text-anchor="middle" fill="#6b5b86">default export</text>
+      <rect x="367" y="25" width="145" height="58" rx="7" fill="#f5f3ff" stroke="#a78bfa"/><text x="439" y="49" text-anchor="middle" fill="#4c1d95" font-weight="bold">3. module.css</text><text x="439" y="67" text-anchor="middle" fill="#6b5b86">scoped styles</text>
+      <rect x="549" y="25" width="143" height="58" rx="7" fill="#ddd6fe" stroke="#7c3aed"/><text x="620" y="49" text-anchor="middle" fill="#4c1d95" font-weight="bold">4. route is live</text><text x="620" y="67" text-anchor="middle" fill="#6b5b86">/about</text>
+      <line x1="148" y1="54" x2="180" y2="54" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar3)"/>
+      <line x1="330" y1="54" x2="362" y2="54" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar3)"/>
+      <line x1="512" y1="54" x2="544" y2="54" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar3)"/>
+      <text x="350" y="130" text-anchor="middle" fill="#6b5b86">Nested routes work the same way: src/app/work/branding/page.tsx → /work/branding</text>
+      <text x="350" y="158" text-anchor="middle" fill="#6b5b86">Shared chrome (Header, fonts, metadata) comes from src/app/layout.tsx automatically.</text>
+    </g>
+  </svg>
+
+  <h3>Static assets you can use immediately</h3>
+  <table>
+    <tr><th>Folder</th><th>Contains</th><th>Example path</th></tr>
+    <tr><td><code>/brand</code></td><td>Logo SVG, wordmark mask, unused hero stills</td><td><code>/brand/Logo-melon.svg</code></td></tr>
+    <tr><td><code>/media/categories/posters</code></td><td>31 poster designs</td><td><code>/media/categories/posters/20-kobe.webp</code></td></tr>
+    <tr><td><code>/media/categories/logos</code></td><td>22 logo projects</td><td><code>/media/categories/logos/10-stasher-logo.webp</code></td></tr>
+    <tr><td><code>/media/categories/mockups-print</code></td><td>Print &amp; merchandise mockups</td><td><code>/media/categories/mockups-print/07-porsche-render.webp</code></td></tr>
+    <tr><td><code>/media/categories</code></td><td>Category covers + promo imagery</td><td><code>/media/categories/cover-albums.webp</code></td></tr>
+    <tr><td><code>/media/portfolio</code></td><td>Tools, clients, people, experience</td><td><code>/media/portfolio/tools/fig.svg</code></td></tr>
+    <tr><td><code>/media/home/experience/roles</code></td><td>Role tiles</td><td><code>/media/home/experience/roles/3/tile.jpg</code></td></tr>
+  </table>
+
+  <div class="footer"><span>STASHER STUDIO · Website Handbook</span><span>06</span></div>
+</section>
+
+<!-- ============ 07 RUN ============ -->
+<section>
+  <h2>07 · Run, verify &amp; troubleshooting</h2>
+
+  <h3>Commands (from the project root)</h3>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>npm run dev</code></td><td>Starts the dev server at <code>localhost:3000</code>. Hot-reloads on save.</td></tr>
+    <tr><td><code>npm run build</code></td><td>Production build — catches build-time type/config errors.</td></tr>
+    <tr><td><code>npm run start</code></td><td>Serves the production build.</td></tr>
+    <tr><td><code>npm run lint</code></td><td>ESLint check.</td></tr>
+    <tr><td><code>npx tsc --noEmit</code></td><td>TypeScript check without writing files.</td></tr>
+  </table>
+
+  <h3>Verification checklist after an edit</h3>
+  <ul>
+    <li>Refresh <code>localhost:3000</code> (hard refresh if styles look stale).</li>
+    <li>Run <code>npx tsc --noEmit</code> and <code>npm run lint</code> — both should print no errors.</li>
+    <li>Check the hero at a narrow width: <code>Header.module.css</code> and <code>Hero.module.css</code> each have a <code>@media (max-width: 809.98px)</code> block.</li>
+    <li>Click the logo from a sub-page — it should burn in and return to <code>/</code>.</li>
+    <li>Confirm <code>AGENTS.md</code> stays in the repo; <code>next dev</code> re-creates it if removed.</li>
+  </ul>
+
+  <h3>Common gotchas</h3>
+  <div class="note warn"><b>Background looks flat / straight:</b> the bottom wave lives in <code>FluidBackground.tsx</code> at <code>edges[px]</code>. Large CSS blur or a big <code>scale()</code> hides it — keep blur around 5px and scale near 1.03.</div>
+  <div class="note warn"><b>Wordmark not showing:</b> check the mask path <code>/brand/melon-gradient-tlo.svg</code> in <code>Hero.module.css</code> and the canvas <code>z-index:-1</code> rule on <code>.inner &gt; canvas</code>.</div>
+  <div class="note warn"><b>A nav link 404s:</b> the route file does not exist. Create <code>src/app/&lt;name&gt;/page.tsx</code> as described in section 06.</div>
+  <div class="note ok"><b>Want the old hero image back:</b> the files <code>hero-still-1600.webp</code> / <code>hero-still-800.webp</code> are still in <code>public/brand</code>. Restore the <code>background</code> declaration on <code>.gradient</code> in <code>Hero.module.css</code>.</div>
+
+  <h3>Quick reference</h3>
+  <pre><span class="c"># project root</span>
+npm run dev            <span class="c"># http://localhost:3000</span>
+npx tsc --noEmit       <span class="c"># type check</span>
+npm run lint           <span class="c"># eslint</span>
+
+<span class="c"># add a page</span>
+src/app/about/page.tsx         <span class="c">→ /about</span>
+src/app/work/branding/page.tsx <span class="c">→ /work/branding</span></pre>
+
+  <div class="footer"><span>STASHER STUDIO · Website Handbook</span><span>07</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+.hero {
+  --wm-stop0: #45e0ea;
+  --wm-stop1: #1497ac;
+  --sil-color: #6d28d9;
+  --sil-start: 20%;
+  --wm-ratio: 3.08681;
+  --wm-top: .8vh;
+  --wm-foot: calc(var(--wm-top) + 32.4vw);
+
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: clip;
+  height: var(--atf-hero);
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 max(var(--wm-foot), calc(100% - 14vh)),
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 max(var(--wm-foot), calc(100% - 14vh)),
+    transparent 100%
+  );
+}
+
+.inner {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: 100svh;
+  background: #0d0018;
+}
+
+.inner > canvas {
+  z-index: -1;
+}
+
+.gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+.wave {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.wave canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+  contain: strict;
+}
+
+.logoBlend,
+.silhouette {
+  position: absolute;
+  top: var(--wm-top);
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: var(--wm-ratio);
+  pointer-events: none;
+}
+
+.logoBlend {
+  mix-blend-mode: color-dodge;
+  animation: materialize 1.15s var(--ease-reveal) both;
+}
+
+@keyframes materialize {
+  0% {
+    opacity: 0;
+    filter: blur(32px) brightness(1.8);
+    transform: scale(.94);
+  }
+  55% {
+    opacity: .85;
+    filter: blur(6px) brightness(1.2);
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0) brightness(1);
+    transform: scale(1);
+  }
+}
+
+.wordmark,
+.silhouette {
+  -webkit-mask: url("/brand/melon-gradient-tlo.svg") 50% / 100% 100% no-repeat;
+  mask: url("/brand/melon-gradient-tlo.svg") 50% / 100% 100% no-repeat;
+}
+
+.wordmark {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    56% 156% at 47.1% 1.9%,
+    var(--wm-stop0) 0%,
+    var(--wm-stop1) 100%
+  );
+}
+
+.silhouette {
+  mix-blend-mode: darken;
+  background: linear-gradient(
+    180deg,
+    transparent var(--sil-start),
+    var(--sil-color) 100%
+  );
+}
+
+.fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 34%;
+  pointer-events: none;
+  opacity: var(--hero-fade, 0);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    oklch(from var(--black) l c h / .75) 45%,
+    var(--black) 80%
+  );
+}
+
+.tagBox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: var(--atf-hero);
+  pointer-events: none;
+  overflow: clip;
+}
+
+.tag {
+  --statement-drop: clamp(16px, 3vw, 48px);
+
+  position: absolute;
+  top: calc(.8vh + 32.4vw + clamp(14px, 1.5vw, 28px) + var(--statement-drop));
+  left: var(--gutter);
+  right: var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--f-gap);
+  align-items: end;
+  color: var(--ink);
+}
+
+.statement {
+  grid-column: 1 / 8;
+  max-width: 17em;
+  font: 300 clamp(26px, 2.3vw, 40px) / 1.08 var(--font);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+@media (max-width: 809.98px) {
+  .hero {
+    --wm-top: calc(.8vh + 58px);
+    --wm-foot: calc(var(--wm-top) + 110vw / var(--wm-ratio));
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 max(var(--wm-foot), calc(100% - 16vh)),
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      #000 max(var(--wm-foot), calc(100% - 16vh)),
+      transparent 100%
+    );
+  }
+
+  .inner {
+    height: calc(var(--atf-hero) + 18svh);
+  }
+
+  .logoBlend,
+  .silhouette {
+    width: 110vw;
+    left: -5vw;
+  }
+
+  .tag {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    top: auto;
+    bottom: calc(16vh + 24px - var(--statement-drop));
+  }
+
+  .statement {
+    grid-column: 1;
+    font-size: 26px;
+  }
+}

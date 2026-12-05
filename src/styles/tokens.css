@@ -1,0 +1,46 @@
+:root {
+  --black: #0d0018;
+  --white: #f3efff;
+  --red: #551ed7;
+  --red-3: #a78bfa;
+  --liquid-pink: #d8b4fe;
+  --ink: #fff;
+  --muted: oklch(from var(--ink) l c h / .55);
+  --rule: oklch(from var(--ink) l c h / .12);
+
+  --f-bg: var(--black);
+  --f-fg: var(--ink);
+  --f-fg2: var(--muted);
+  --f-rule: oklch(from var(--ink) l c h / .16);
+
+  --font: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: "lekick-regular", "early-sans-variable", sans-serif;
+
+  --f-mono: 500 13px/1.35 var(--font-mono);
+  --f-title-size: clamp(3.25rem, 7.4vw, 8.75rem);
+
+  --gutter: 40px;
+  --f-gap: 24px;
+  --st-gap: clamp(72px, 9.5vw, 144px);
+  --atf-hero: max(83svh, calc(.8vh + 32.4vw + 64px));
+  --col-w: min(52vw, 92svh);
+  --col-gap: 3.5rem;
+  --cap-gap: 24px;
+
+  --appear-ease: cubic-bezier(.11, .06, .18, 1);
+  --ease-reveal: cubic-bezier(.18, .66, .18, 1);
+  --ease-under: cubic-bezier(.18, .83, .27, 1);
+}
+
+@media (max-width: 809.98px) {
+  :root {
+    --gutter: 20px;
+    --atf-hero: max(62svh, calc(.8vh + 58px + 110vw / 3.08681 + 16vh + 200px));
+    --f-gap: 16px;
+    --st-gap: 72px;
+    --col-w: calc(100vw - 48px);
+    --col-gap: 5.5rem;
+    --cap-gap: 14px;
+  }
+}
