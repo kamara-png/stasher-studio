@@ -31,3 +31,59 @@ button {
   background: #8b5cf6;
   color: white;
 }
+
+/* Scroll reveals, timing from melon.studio's homepage motion system. */
+.motion [data-anim]:not(.is-in) {
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform, clip-path;
+}
+
+.motion [data-anim="up"]:not(.is-in) {
+  transform: translateY(105px);
+  clip-path: inset(0 0 100% 0);
+}
+
+.motion [data-anim="media"]:not(.is-in) {
+  transform: translateY(18%) scale(1.08);
+}
+
+.motion [data-anim="rule"]:not(.is-in) {
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+
+[data-anim].is-in {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity 1.2s var(--ease-reveal),
+    transform 1.2s var(--ease-reveal),
+    clip-path 1.2s var(--ease-reveal);
+  transition-delay: calc(var(--i, 0) * 0.08s);
+}
+
+[data-anim="row"].is-in {
+  transition-delay: calc(var(--i, 0) * 0.05s);
+}
+
+[data-anim="cell"].is-in {
+  transition-delay: calc(var(--i, 0) * 0.025s);
+}
+
+[data-anim="media"].is-in {
+  transition:
+    opacity 1.2s var(--ease-reveal),
+    transform 1.2s var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 0.08s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

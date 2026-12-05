@@ -1,5 +1,6 @@
 import styles from "./Hero.module.css";
 import FluidBackground from "@/components/effects/FluidBackground";
+import Clock from "./Clock";
 
 export default function Hero() {
   return (
@@ -30,6 +31,15 @@ export default function Hero() {
           <p className={styles.statement}>
             I design and build apps, games and websites that feel effortless.
           </p>
+          <div className={styles.meta}>
+            <p className={styles.metaLine}>
+              <Clock /> Nairobi, Kenya
+            </p>
+            <p className={styles.metaLine}>
+              <span className={styles.dot} aria-hidden="true" />
+              Open to new projects.
+            </p>
+          </div>
         </div>
       </div>
     </>

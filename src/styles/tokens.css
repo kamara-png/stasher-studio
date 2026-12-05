@@ -30,6 +30,7 @@
 
   --appear-ease: cubic-bezier(.11, .06, .18, 1);
   --ease-reveal: cubic-bezier(.18, .66, .18, 1);
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);
   --ease-under: cubic-bezier(.18, .83, .27, 1);
 }
 

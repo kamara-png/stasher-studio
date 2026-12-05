@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 
 const geistMono = Geist_Mono({
@@ -40,6 +41,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistMono.variable} ${inter.variable}`}>
       <head>
+        {/* The site is already dark; stop Dark Reader from rewriting the
+            markup before hydration (which causes React hydration errors). */}
+        <meta name="darkreader-lock" />
         <link
           rel="preconnect"
           href="https://use.typekit.net"
@@ -57,6 +61,7 @@ export default function RootLayout({
         <main id="main" tabIndex={-1}>
           {children}
         </main>
+        <Footer />
         <Analytics />
       </body>
     </html>
