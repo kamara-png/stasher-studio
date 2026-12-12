@@ -58,6 +58,10 @@ export default function ClientsBurn() {
       };
 
       const start = (cell: HTMLElement, event?: PointerEvent | FocusEvent) => {
+        // Only the hovered cell animates: any other running burn is stopped.
+        for (const other of [...fields.keys()]) {
+          if (other !== cell) stop(other);
+        }
         let state = fields.get(cell);
         if (!state) {
           const host = document.createElement("span");
@@ -151,18 +155,10 @@ export default function ClientsBurn() {
         const cell = cellOf(event.target);
         if (cell && !cell.matches(":hover")) stop(cell, event);
       };
-      const onDown = (event: PointerEvent) => {
-        if (event.pointerType !== "touch") return;
-        const cell =
-          event.target instanceof Node && list.contains(event.target)
-            ? cellOf(event.target)
-            : null;
-        for (const other of [...fields.keys()]) {
-          if (other !== cell) stop(other, event);
-        }
-        if (cell) start(cell, event);
+      // The pointer leaving the wall (or the page scrolling under it) ends every burn.
+      const onLeave = () => {
+        for (const cell of [...fields.keys()]) stop(cell);
       };
-
       const apply = (enabled: boolean) => {
         if (!!controller === enabled) return;
         if (!enabled) {
@@ -177,9 +173,10 @@ export default function ClientsBurn() {
         const { signal } = controller;
         list.addEventListener("pointerover", onOver, { signal });
         list.addEventListener("pointerout", onOut, { signal });
+        list.addEventListener("pointerleave", onLeave, { signal });
+        window.addEventListener("scroll", onLeave, { passive: true, signal });
         list.addEventListener("focusin", onFocusIn, { signal });
         list.addEventListener("focusout", onFocusOut, { signal });
-        document.addEventListener("pointerdown", onDown, { signal });
       };
 
       const media = window.matchMedia(

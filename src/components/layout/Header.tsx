@@ -21,10 +21,40 @@ const CELL = 8;
 const DURATION = 1100;
 const REVEAL_AT = 0.55;
 
+type Theme = "light" | "dark";
+
+type Rgb = { r: number; g: number; b: number; a: number };
+
+const parseRgb = (value: string): Rgb | null => {
+  const match = value.match(/^rgba?\(([^)]+)\)$/);
+  if (!match) return null;
+  const parts = match[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+  if (parts.length < 3 || parts.some((part) => Number.isNaN(part))) return null;
+  return { r: parts[0], g: parts[1], b: parts[2], a: parts[3] ?? 1 };
+};
+
+const relativeLuminance = ({ r, g, b }: Rgb) => {
+  const channel = (value: number) => {
+    const unit = value / 255;
+    return unit <= 0.04045 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+
+// Where white and dark ink have equal contrast (~0.18 luminance); anything
+// brighter than this reads better with the near-black ink.
+const LIGHT_BG = 0.2;
+
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [pressed, setPressed] = useState(false);
+  const [logoTheme, setLogoTheme] = useState<Theme>("dark");
+  const [navTheme, setNavTheme] = useState<Theme>("dark");
+  const [resolved, setResolved] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const prepared = useRef<{ origin: Origin; field: BurnField; time: number } | null>(
     null
   );
@@ -55,6 +85,63 @@ export default function Header() {
     window.addEventListener("pointerdown", onDown, { capture: true, passive: true });
     return () => window.removeEventListener("pointerdown", onDown, { capture: true });
   }, []);
+
+  // Sample what is painted behind the logo and the nav, then flip each to the
+  // ink that contrasts with it. Runs once per scroll frame at most, so the
+  // header follows the site's alternating dark and light sections without a
+  // blend mode.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    let frame = 0;
+
+    const themeAt = (x: number, y: number): Theme => {
+      for (const element of document.elementsFromPoint(x, y)) {
+        if (header.contains(element)) continue;
+        for (
+          let node: Element | null = element;
+          node;
+          node = node.parentElement
+        ) {
+          const color = parseRgb(getComputedStyle(node).backgroundColor);
+          if (color && color.a > 0.8) {
+            return relativeLuminance(color) > LIGHT_BG ? "light" : "dark";
+          }
+        }
+      }
+      return "dark";
+    };
+
+    const measure = () => {
+      frame = 0;
+      const logo = logoRef.current;
+      const nav = navRef.current;
+      if (!logo || !nav) return;
+      const logoBox = logo.getBoundingClientRect();
+      const navBox = nav.getBoundingClientRect();
+      setLogoTheme(
+        themeAt(logoBox.left + logoBox.width / 2, logoBox.top + logoBox.height / 2)
+      );
+      setNavTheme(
+        themeAt(navBox.left + navBox.width / 2, navBox.top + navBox.height / 2)
+      );
+      setResolved(true);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
 
   const fadeNavigation = () => {
     const cover = document.createElement("div");
@@ -209,8 +296,15 @@ export default function Header() {
   };
 
   return (
-    <header className={`${styles.topbar} ${styles.blend}`}>
+    <header
+      ref={headerRef}
+      className={styles.topbar}
+      data-logo-theme={logoTheme}
+      data-nav-theme={navTheme}
+      data-resolved={resolved ? "true" : undefined}
+    >
       <Link
+        ref={logoRef}
         href="/"
         className={`${styles.logo} ${pressed ? styles.logoActive : ""}`}
         aria-label="stasher studio, back to top"
@@ -225,7 +319,7 @@ export default function Header() {
         />
       </Link>
 
-      <nav className={styles.nav} aria-label="Main">
+      <nav ref={navRef} className={styles.nav} aria-label="Main">
         <Link
           href="/work"
           className={`f-u ${styles.link}`}
@@ -240,6 +334,14 @@ export default function Header() {
           aria-current={current("/about")}
         >
           about
+        </Link>
+
+        <Link
+          href="/pricing"
+          className={`f-u ${styles.link}`}
+          aria-current={current("/pricing")}
+        >
+          pricing
         </Link>
 
         <Link

@@ -1,8 +1,10 @@
 .section {
-  --f-bg: var(--white);
+  /* Soft lavender panel: calm, low-saturation purple that keeps
+     near-black text at ~16:1 contrast. */
+  --f-bg: #e9e2f8;
   --f-fg: var(--black);
-  --f-fg2: oklch(from var(--black) l c h / 0.62);
-  --f-rule: oklch(from var(--black) l c h / 0.16);
+  --f-fg2: oklch(from var(--black) l c h / 0.66);
+  --f-rule: oklch(from var(--black) l c h / 0.18);
 
   position: relative;
   padding: 18vh 0 15vh;
@@ -75,6 +77,15 @@
 .more {
   grid-area: 2 / 1 / auto / 7;
   place-self: end start;
+}
+
+/* Between 810 and 1100 the body sits in six columns of the page grid: two
+   text columns inside that are too narrow for 18px copy, so read as one. */
+@media (max-width: 1099.98px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.1em;
+  }
 }
 
 @media (max-width: 809.98px) {

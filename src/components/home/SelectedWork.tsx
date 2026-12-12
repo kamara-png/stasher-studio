@@ -51,6 +51,7 @@ export default function SelectedWork() {
         <LiquidHeading
           id="selected-work-title"
           text="Selected Work"
+          emphasis="Work"
           className={styles.title}
         />
         <RollLink href="/work" className={styles.showAll}>

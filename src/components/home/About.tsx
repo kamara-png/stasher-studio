@@ -71,7 +71,7 @@ export default function About() {
             Currently, I&apos;m focused on growing in Game development and
             design engineering. I build projects in code from the very start,
             checking my work with developers along the way. This new way of
-            designing, where a designer can work in code.
+            designing, where a designer can work in code, really excites me.
           </p>
           <p data-anim="line" style={{ "--i": 2 } as CSSProperties}>
             I&apos;m also a fan of sharing knowledge - whether it&apos;s

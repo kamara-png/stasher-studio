@@ -1,0 +1,199 @@
+/* Work index: mono back link, hero with the liquid page title, project grid. */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: -15px 0;
+  padding: 15px 0;
+  font: var(--f-mono);
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.back svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s var(--appear-ease);
+}
+
+.back:hover {
+  color: var(--white);
+}
+
+.back:hover svg {
+  transform: translateX(-4px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--f-gap);
+  align-items: baseline;
+  margin-top: clamp(32px, 5vh, 64px);
+  margin-bottom: clamp(64px, 12vh, 144px);
+}
+
+.titleWrap {
+  grid-column: 1 / 8;
+  color: var(--red);
+}
+
+.title {
+  --liquid-size: clamp(4rem, 12vw, 11rem);
+  --liquid-lh: 0.86;
+  --liquid-ls: -0.05em;
+  --liquid-from: var(--red-3);
+}
+
+/* v2 sets the whole page in early-sans. */
+.page {
+  --font: "early-sans-variable", "Inter", ui-sans-serif, sans-serif;
+}
+
+.lede {
+  grid-column: 8 / -1;
+  max-width: 46ch;
+  margin: 0 0 0.3em;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 24px;
+}
+
+.card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: oklch(from var(--ink) l c h / 0.06);
+}
+
+.media img {
+  object-fit: cover;
+  transition: transform 0.9s var(--appear-ease);
+}
+
+.card:hover .media img {
+  transform: scale(1.03);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  letter-spacing: -0.01em;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.year {
+  flex: none;
+  font: var(--f-mono);
+  color: var(--muted);
+}
+
+.kind {
+  margin-top: -8px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.end {
+  position: relative;
+  margin-top: 12vh;
+  padding-top: 28px;
+}
+
+.endRule {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  height: 1px;
+  background: var(--f-rule);
+}
+
+.endRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.endLink {
+  font: var(--f-mono);
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.endLink:hover {
+  color: var(--white);
+}
+
+@media (max-width: 1099.98px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Share the hero row more evenly so the lede is not a 32ch sliver. */
+  .titleWrap {
+    grid-column: 1 / 7;
+  }
+
+  .lede {
+    grid-column: 7 / -1;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(24px, 5vh, 40px);
+    align-items: start;
+  }
+
+  .titleWrap,
+  .lede {
+    grid-column: 1 / -1;
+  }
+
+  .lede {
+    max-width: none;
+    margin-bottom: 0;
+    font-size: 16px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .name {
+    font-size: 16px;
+  }
+
+  .kind {
+    font-size: 14px;
+  }
+}

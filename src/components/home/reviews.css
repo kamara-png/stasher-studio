@@ -1,0 +1,64 @@
+/* Reviews: rules ported from the previous stasher.studio build. */
+
+html.motion-live body:has(>.f-page) [data-tone]{--f-bg:inherit;--f-fg:inherit;--f-fg2:inherit;--f-rule:inherit;background:0 0}
+.sr-only{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
+[data-tone]{background:var(--f-bg);color:var(--f-fg)}
+[data-tone=white]{--f-bg:var(--white);--f-fg:var(--black);--f-fg2:oklch(from var(--black) l c h / .62);--f-rule:oklch(from var(--black) l c h / .16)}
+.f-grid{column-gap:var(--f-gap);padding:0 var(--gutter);grid-template-columns:repeat(12,minmax(0,1fr));display:grid}
+@media (max-width:809.98px){
+  .f-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.f-sec{position:relative}
+.f-rv{padding:19vh 0 10.5vh}
+.f-rv__title{font:300 clamp(4rem, 12vw, 11rem) / .86 var(--font);letter-spacing:-.05em;grid-column:1/-1}
+.f-rv__box{--f-rv-q:clamp(1.6rem, 2.9vw, 3.25rem);--f-rv-m:calc(var(--f-rv-q) * 4);outline:none;grid-column:4/-1;max-width:58rem;margin-top:7vh;position:relative}
+.f-rv__box:focus-visible{outline:2px solid oklch(from var(--ink) l c h / .5);outline-offset:24px;border-radius:4px}
+.f-rv__mark{pointer-events:none;-webkit-user-select:none;user-select:none;top:calc(var(--f-rv-q) * .257 - var(--f-rv-m) * .03);right:calc(100% + var(--f-rv-q) * .34 - var(--f-rv-m) * .05);height:calc(var(--f-rv-m) * .297);font:300 var(--f-rv-m) / 1 var(--font);letter-spacing:0;color:var(--ink);display:flow-root;position:absolute;overflow:clip}
+.f-rv__mark-in{margin-top:-.114em;display:block}
+.f-rv__stage{display:grid}
+.f-rv__item{grid-area:1/1;margin:0}
+.f-rv__item[hidden]{visibility:hidden;display:block}
+.f-rv__quote{font:400 clamp(1.6rem, 3vw, 3.25rem) / 1.1 var(--font);letter-spacing:-.03em;text-wrap:balance;margin:0}
+.f-rv__who{font:700 19px / 1.25 var(--font);letter-spacing:-.012em;align-items:center;margin-top:24px;display:flex}
+.f-rv__dash{background:var(--ink);flex:none;width:32px;height:1px;margin-right:14px}
+.f-rv__name{font-weight:800}
+.f-rv__role{margin-left:12px}
+.f-rv__nav{align-items:center;gap:18px;margin-top:48px;display:flex}
+.f-rv__btn{border:1px solid oklch(from var(--ink) l c h / .3);width:48px;height:48px;color:var(--ink);font:400 18px / 1 var(--font);cursor:pointer;background:0 0;border-radius:50%;transition:border-color .2s,background-color .2s}
+.f-rv__btn:hover{border-color:oklch(from var(--ink) l c h / .8)}
+.f-rv__count{font:500 12px / 16px var(--font-mono);font-variant-numeric:tabular-nums}
+.f-rv__sep{margin:0 4px}
+@media (max-width:809.98px){
+  .f-rv{padding:13.5vh 0 7.5vh}
+  .f-rv__title{text-wrap:balance;font-size:clamp(3rem,15vw,4.5rem)}
+  .f-rv__box{grid-column:1/-1}
+  .f-rv__mark{margin:0 0 calc(var(--f-rv-q) * .3) calc(var(--f-rv-m) * -.07);position:relative;top:auto;right:auto}
+  .f-rv__who{grid-template-columns:auto 1fr;gap:2px 12px;margin-top:24px;display:grid}
+  .f-rv__dash{grid-row:1;margin:0}
+  .f-rv__role{text-wrap:balance;grid-column:2;margin:0}
+}
+@media (scripting:none){
+  .f-rv__stage{flex-direction:column;gap:48px;display:flex}
+  .f-rv__item[hidden]{visibility:visible}
+  .f-rv__nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .f-rv__arr,.f-rv__btn{transition:none}
+}
+.f-rv__title[data-liquid-head],.ab-cta [data-liquid-head]{--liquid-from:var(--liquid-pink)}
+/* Testimonial faces */
+.f-rv__who{gap:10px}
+.f-rv__avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid rgb(255 255 255 / .25);background:#1c2530;flex:none}
+.f-rv__who:has(.f-rv__avatar) .f-rv__dash{display:none}
+@media (max-width:520px){
+  .f-rv__avatar{width:38px;height:38px}
+}
+/* Keep the service hero below the absolute topbar: .f-grid's padding shorthand is defined later and would otherwise reset this. */
+.sv-hero.sv-hero{padding-top:max(150px,24svh)}
+
+/* Soft purple glow behind the testimonials. */
+.f-rv {
+  background:
+    radial-gradient(120% 90% at 85% 0%, oklch(from var(--red) l c h / .28), transparent 62%),
+    linear-gradient(180deg, #150729 0%, var(--black) 55%, #0a0113 100%);
+}

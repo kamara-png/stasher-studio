@@ -58,19 +58,23 @@
   );
   text-align: right;
   letter-spacing: -0.01em;
-  font-size: 18px;
-  line-height: 1;
+  font-size: clamp(13px, 0.65vw + 8px, 18px);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 .cardTitle {
   font-size: inherit;
   font-weight: 400;
+  text-wrap: balance;
 }
 
 .kind {
   margin-top: 10px;
   font: var(--f-mono);
   color: var(--f-fg2);
+  text-wrap: pretty;
 }
 
 @media (max-width: 809.98px) {
@@ -82,6 +86,10 @@
   .title,
   .showAll {
     grid-column: 1;
+  }
+
+  .title {
+    --liquid-size: clamp(2.75rem, 13.5vw, 4.75rem);
   }
 
   .showAll {

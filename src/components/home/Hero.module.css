@@ -153,7 +153,13 @@
   --statement-drop: clamp(16px, 3vw, 48px);
 
   position: absolute;
-  top: calc(.8vh + 32.4vw + clamp(14px, 1.5vw, 28px) + var(--statement-drop));
+  /* The statement hangs under the wordmark, but never past the clipped hero
+     box: on short viewports the second term pulls it up instead of cutting it
+     off. 8em reserves room for the statement's own height. */
+  top: min(
+    calc(.8vh + 32.4vw + clamp(14px, 1.5vw, 28px) + var(--statement-drop)),
+    calc(100% - 8em)
+  );
   left: var(--gutter);
   right: var(--gutter);
   display: grid;
@@ -170,33 +176,6 @@
   letter-spacing: -.025em;
   text-wrap: balance;
   text-shadow: 0 1px 16px rgba(13, 0, 24, .75);
-}
-
-.meta {
-  grid-column: 9 / 13;
-  justify-self: end;
-  text-align: right;
-  font: var(--f-mono);
-  text-shadow: 0 1px 12px rgba(13, 0, 24, .8);
-}
-
-.metaLine {
-  white-space: nowrap;
-}
-
-.metaLine:first-child {
-  color: oklch(from var(--ink) l c h / .72);
-}
-
-.dot {
-  display: inline-block;
-  vertical-align: .08em;
-  width: 7px;
-  height: 7px;
-  margin-right: 9px;
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 0 3px oklch(from var(--ink) l c h / .22);
 }
 
 @media (max-width: 809.98px) {
@@ -238,11 +217,34 @@
     grid-column: 1;
     font-size: 26px;
   }
+}
 
-  .meta {
-    grid-column: 1;
-    justify-self: start;
-    text-align: left;
-    font-size: 12px;
+/* Short viewports: the absolutely placed statement can outgrow the clipped
+   hero box (the tag is anchored to the wordmark, not the viewport), so it
+   drops into the flow under the hero instead of being cut off. */
+@media (max-height: 560px), (max-height: 720px) and (min-width: 810px) {
+  .tagBox {
+    position: relative;
+    height: auto;
+    overflow: visible;
   }
+
+  .tag {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    padding: 20px var(--gutter) 0;
+  }
+}
+
+/* Visually hidden h1 for the page outline. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

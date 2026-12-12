@@ -19,9 +19,9 @@ export default function Contact() {
           data-anim="up"
           style={{ "--i": 0 } as CSSProperties}
         >
-          calvinkamarack@gmail.com
+          calvinkamarack@<wbr />gmail.com
         </a>
-        <RollLink href="/contact" className={styles.go}>
+        <RollLink href="/contact" className={styles.go} burn>
           Start a project
         </RollLink>
       </div>

@@ -15,14 +15,6 @@ const socials = [
   { label: "WhatsApp", href: "https://wa.me/254141663900" },
 ];
 
-function Arrow() {
-  return (
-    <svg className={styles.arr} viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4.5 11.5l7-7M6 4.5h5.5V10" />
-    </svg>
-  );
-}
-
 export default function Footer() {
   return (
     <footer className={styles.footer} id="foot">
@@ -58,7 +50,6 @@ export default function Footer() {
                 rel="noopener"
               >
                 {social.label}
-                <Arrow />
               </a>
             </li>
           ))}
@@ -82,13 +73,19 @@ export default function Footer() {
       <nav className={styles.legal} aria-label="Legal">
         <ul>
           <li>
-            <span>Privacy</span>
+            <Link className={styles.legalLink} href="/privacy">
+              Privacy
+            </Link>
           </li>
           <li>
-            <span>Cookies</span>
+            <Link className={styles.legalLink} href="/cookies">
+              Cookies
+            </Link>
           </li>
           <li>
-            <span>Terms</span>
+            <Link className={styles.legalLink} href="/terms">
+              Terms
+            </Link>
           </li>
         </ul>
       </nav>

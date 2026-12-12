@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import styles from "./LiquidHeading.module.css";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -33,15 +33,41 @@ export default function LiquidHeading({
   className = "",
   id,
   as: Tag = "h2",
+  emphasis,
+  style,
 }: {
   text?: string;
   children?: React.ReactNode;
   className?: string;
   id?: string;
   as?: "h1" | "h2" | "h3" | "p";
+  /**
+   * Word or phrase (or several) from `text` that keeps the alternate display
+   * face permanently, instead of only while hovered. Matching is
+   * case-insensitive and compares whole words.
+   * Text mode only: rich `children` keep their own markup.
+   */
+  emphasis?: string | string[];
+  /** Extra styles, e.g. per-surface colour variables. */
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const hasChildren = children != null;
+  const words = text == null ? [] : text.split(" ");
+
+  // Which words of `text` carry the permanent alternate styling.
+  const emphasisWords = new Set<number>();
+  const phrases =
+    emphasis == null ? [] : Array.isArray(emphasis) ? emphasis : [emphasis];
+  for (const phrase of phrases) {
+    const parts = phrase.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!parts.length) continue;
+    for (let start = 0; start + parts.length <= words.length; start += 1) {
+      if (parts.every((part, i) => words[start + i].toLowerCase() === part)) {
+        for (let i = 0; i < parts.length; i += 1) emphasisWords.add(start + i);
+      }
+    }
+  }
 
   useEffect(() => {
     const el = ref.current;
@@ -101,7 +127,9 @@ export default function LiquidHeading({
         }
         for (const char of Array.from(word.querySelectorAll<HTMLElement>(`.${styles.char}`))) {
           const cr = char.getBoundingClientRect();
-          if (x >= cr.left && x < cr.right) return char;
+          if (x >= cr.left && x < cr.right && y >= cr.top && y < cr.bottom) {
+            return char;
+          }
         }
       }
       return null;
@@ -207,7 +235,7 @@ export default function LiquidHeading({
       el.style.filter = filter ? `url("#${filter.id}")` : "";
       el.style.color = `color-mix(in srgb, var(--liquid-from) ${(
         Math.min(1, (blur * WHITE) / max) * 100
-      ).toFixed(1)}%, currentColor)`;
+      ).toFixed(1)}%, var(--liquid-rest, currentColor))`;
       blurNode?.setAttribute("stdDeviation", blur.toFixed(2));
       matrixNode?.setAttribute("values", matrixValues(blur, max));
     };
@@ -307,19 +335,29 @@ export default function LiquidHeading({
       ref={ref}
       id={id}
       className={`${hasChildren ? styles.text : styles.title} ${className}`}
+      style={style}
       aria-label={hasChildren ? undefined : text}
     >
       {hasChildren
         ? children
-        : text?.split(" ").map((word, wordIndex) => (
-            <span key={word} className={styles.word} aria-hidden="true">
-              {Array.from(word).map((char, charIndex) => (
-                <span key={charIndex} className={styles.char}>
-                  {char}
-                </span>
-              ))}
-              {wordIndex < (text?.split(" ").length ?? 0) - 1 ? "\u00a0" : ""}
-            </span>
+        : words.map((word, wordIndex) => (
+            <Fragment key={`${word}-${wordIndex}`}>
+              <span className={styles.word} aria-hidden="true">
+                {Array.from(word).map((char, charIndex) => (
+                  <span
+                    key={charIndex}
+                    className={`${styles.char}${
+                      emphasisWords.has(wordIndex) ? ` ${styles.emph}` : ""
+                    }`}
+                  >
+                    {char}
+                  </span>
+                ))}
+              </span>
+              {/* A plain space outside the nowrap word span: keeps words whole
+                  but lets the heading wrap between them. */}
+              {wordIndex < words.length - 1 ? " " : null}
+            </Fragment>
           ))}
     </Tag>
   );

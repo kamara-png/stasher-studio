@@ -8,29 +8,19 @@
   justify-content: space-between;
   align-items: flex-start;
   pointer-events: none;
+  /* Before the theme is sampled (no JS, or before hydration) difference is
+     the only mode that stays legible on both dark and light sections. */
+  mix-blend-mode: difference;
 }
 
 .topbar > * {
   pointer-events: auto;
 }
 
-.blend {
-  mix-blend-mode: difference;
-}
-
-@supports (animation-timeline: scroll()) {
-  .blend {
-    mix-blend-mode: normal;
-    animation: blend linear forwards;
-    animation-timeline: scroll(root);
-    animation-range: calc(var(--atf-hero) - 96px) 100%;
-  }
-}
-
-@keyframes blend {
-  0%, to {
-    mix-blend-mode: difference;
-  }
+/* Once Header.tsx has sampled the backgrounds under the logo and nav, each
+   part switches to the ink that contrasts with it (see data-*-theme below). */
+.topbar[data-resolved] {
+  mix-blend-mode: normal;
 }
 
 .logo {
@@ -44,6 +34,10 @@
   display: block;
   width: 150px;
   height: 68px;
+}
+
+.topbar[data-resolved][data-logo-theme="light"] .logo img {
+  filter: invert(1);
 }
 
 .logoActive {
@@ -110,6 +104,10 @@
   letter-spacing: -.01em;
 }
 
+.topbar[data-resolved][data-nav-theme="light"] .nav {
+  color: var(--black);
+}
+
 .link {
   --u-y: .22em;
   display: block;
@@ -147,5 +145,39 @@
     --u-y: calc(15px - .23em);
     margin: -14px -9px -15px;
     padding: 14px 9px 15px;
+  }
+}
+
+/* Four links (work / about / pricing / contact) need a little more room on
+   the narrowest phones so the nav never collides with the logo. */
+@media (max-width: 389.98px) {
+  .logo img {
+    width: 88px;
+    height: 40px;
+  }
+
+  .nav {
+    gap: 8px;
+    font-size: 14px;
+  }
+}
+
+/* Fold-cover width (~280px): 40px of gutters leaves 240px, so the logo and
+   the four links have to shrink further to fit side by side. */
+@media (max-width: 320px) {
+  .logo img {
+    width: 64px;
+    height: 29px;
+  }
+
+  .nav {
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .link {
+    --u-y: calc(13px - .23em);
+    margin: -14px -4px -15px;
+    padding: 14px 4px 15px;
   }
 }

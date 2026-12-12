@@ -1,7 +1,12 @@
 .title {
   --liquid-from: #a78bfa;
+  /* Where the liquid colour settles: the heading's own ink, not the accent
+     inherited from a wrapper. Surfaces can override --liquid-ink. */
+  --liquid-rest: var(--liquid-ink, var(--ink));
   margin: 0;
-  font: var(--liquid-weight, 300) var(--liquid-size, clamp(3rem, 8vw, 8rem)) /
+  /* Resting colour after the liquid lands: the page ink, never the accent. */
+  color: var(--liquid-ink, var(--ink));
+  font: var(--liquid-weight, 300) var(--liquid-size, clamp(2rem, 8vw, 8rem)) /
     var(--liquid-lh, .92) var(--font);
   letter-spacing: var(--liquid-ls, -.05em);
   text-wrap: balance;
@@ -12,12 +17,24 @@
    filter, so it can wrap rich text (e.g. the About lede with its face). */
 .text {
   --liquid-from: #a78bfa;
+  /* Rich text keeps whatever colour it inherits from its section. */
+  --liquid-rest: currentColor;
   margin: 0;
   will-change: filter;
 }
 
+/* Words stay whole so each character can be measured and hovered as one
+   run. Very narrow screens are the exception: an overlong word may break
+   rather than push the heading past the viewport. */
 .word {
   white-space: nowrap;
+}
+
+@media (max-width: 479.98px) {
+  .word {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 .locked .char {
@@ -28,12 +45,21 @@
   display: inline-flex;
 }
 
-/* The display-face swap melon applies to the character under the pointer. */
-.char.alt {
+/* The display-face swap melon applies to the character under the pointer.
+   .emph is the same swap, held permanently on the words that carry the
+   message, so the emphasis stays readable after the pointer leaves. */
+.char.alt,
+.char.emph {
   font-family: var(--font-display);
   font-synthesis: none;
   font-weight: 400;
   font-size: calc(1em * var(--ts-fit, 1));
+}
+
+/* Optional accent for emphasis words; surfaces opt in with --liquid-emph.
+   Without it the word keeps the heading's own colour, only the face changes. */
+.char.emph {
+  color: var(--liquid-emph, inherit);
 }
 
 @media (prefers-reduced-motion: reduce) {

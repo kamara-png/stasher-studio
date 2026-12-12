@@ -5,6 +5,8 @@ import "@/styles/tokens.css";
 import "@/styles/globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SmoothScroll from "@/components/effects/SmoothScroll";
+import BurnHover from "@/components/ui/BurnHover";
 
 
 const geistMono = Geist_Mono({
@@ -62,6 +64,8 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <SmoothScroll />
+        <BurnHover />
         <Analytics />
       </body>
     </html>
