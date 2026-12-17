@@ -57,8 +57,39 @@ html.motion-live body:has(>.f-page) [data-tone]{--f-bg:inherit;--f-fg:inherit;--
 .sv-hero.sv-hero{padding-top:max(150px,24svh)}
 
 /* Soft purple glow behind the testimonials. */
-.f-rv {
+.f-kw {
+  position: relative;
   background:
     radial-gradient(120% 90% at 85% 0%, oklch(from var(--red) l c h / .28), transparent 62%),
     linear-gradient(180deg, #150729 0%, var(--black) 55%, #0a0113 100%);
+}
+
+.f-kw-bg {
+  pointer-events: none;
+  z-index: 0;
+  position: absolute;
+  inset: 0 0 -27px;
+  overflow: clip;
+}
+
+/* v2's grain image for the kind-words block, fading out at the bottom. */
+.f-kw-grain {
+  background: url(/brand/kind-words-grain-desktop.webp) 0 0 / 100% 100% no-repeat;
+  width: 131.875%;
+  position: absolute;
+  inset: 0 auto 0 -17.2917%;
+  -webkit-mask-image: linear-gradient(#000 0 calc(100% - 120px), #0000 100%);
+  mask-image: linear-gradient(#000 0 calc(100% - 120px), #0000 100%);
+}
+
+.f-kw > section {
+  z-index: 1;
+  background: 0 0;
+  position: relative;
+}
+
+@media (max-width: 809.98px) {
+  .f-kw-grain {
+    background-image: url(/brand/kind-words-grain-phone.webp);
+  }
 }

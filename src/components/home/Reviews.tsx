@@ -48,12 +48,16 @@ export default function Reviews() {
     setIndex((value) => (value + delta + count) % count);
 
   return (
-    <section
-      className="f-sec f-rv"
-      id="reviews"
-      data-tone="black"
-      aria-labelledby={titleId}
-    >
+    <div className="f-kw">
+      <div className="f-kw-bg" aria-hidden="true">
+        <div className="f-kw-grain" />
+      </div>
+      <section
+        className="f-sec f-rv"
+        id="reviews"
+        data-tone="black"
+        aria-labelledby={titleId}
+      >
       <div className="f-grid">
         <h2 className="f-rv__title" id={titleId}>
           What people say
@@ -126,5 +130,6 @@ export default function Reviews() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

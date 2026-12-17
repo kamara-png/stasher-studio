@@ -300,3 +300,7 @@ html.motion:has(#hero) .topbar:not(.f-nav-done) :is(.topbar__logo,.topbar__nav .
 .aboutPage{font:400 18px/1.45 var(--font);letter-spacing:-.005em}
 .aboutPage .ab-me .f-lede{font-size:clamp(2.4rem, 4.9vw, 4.4rem)}
 @media (max-width:809.98px){.aboutPage .ab-me .f-lede{font-size:clamp(1.9rem, 8.5vw, 2.6rem)}}
+
+/* v2's tools hover: muted marks that return in colour. */
+.f-cl--tools-hover .f-cl__mark img{filter:grayscale(1) invert(34%) contrast(.85);opacity:.8;transition:filter .3s,opacity .3s}
+.f-cl--tools-hover .f-cl__in:is(:hover,:active,:focus-visible) .f-cl__mark img{filter:none;opacity:1}

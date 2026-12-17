@@ -6,7 +6,6 @@ import Link from "next/link";
    plain img elements, so next/image would change the layout contract. */
 /* eslint-disable @next/next/no-img-element */
 
-import ClientsBurn from "@/components/home/ClientsBurn";
 import LiquidHeading from "@/components/home/LiquidHeading";
 
 import "./about.css";
@@ -89,9 +88,9 @@ export default function AboutPage() {
       <h2 className="f-title ab-title2" id="ab-clients">Clients</h2>
       <p className="ab-clients__note">Brands and teams I have designed for: in-house, with agencies and as a freelancer.</p>
       </header>
-      <ul className="f-cl" data-fx-cl="">
+      <ul className="f-cl">
       <li className="f-cl__cell" data-ratio="square">
-      <div className="f-cl__in" data-fx-cl-in="">
+      <div className="f-cl__in">
       <span className="f-cl__mark" aria-hidden="true">
       <img className="f-logo" src="/media/portfolio/clients/qlounge.png" alt="" width="1000" height="1000" style={{ "--w": "1", "--h": "1" } as CSSProperties} loading="lazy" decoding="async" />
       </span>
@@ -104,7 +103,7 @@ export default function AboutPage() {
       </div>
       </li>
       <li className="f-cl__cell" data-ratio="square">
-      <div className="f-cl__in" data-fx-cl-in="">
+      <div className="f-cl__in">
       <span className="f-cl__mark" aria-hidden="true">
       <img className="f-logo" src="/media/portfolio/clients/duo.webp" alt="" width="540" height="538" style={{ "--w": "1", "--h": "1" } as CSSProperties} loading="lazy" decoding="async" />
       </span>
@@ -117,7 +116,7 @@ export default function AboutPage() {
       </div>
       </li>
       <li className="f-cl__cell" data-ratio="wide">
-      <div className="f-cl__in" data-fx-cl-in="">
+      <div className="f-cl__in">
       <span className="f-cl__mark" aria-hidden="true">
       <img className="f-logo" src="/media/portfolio/clients/generationnow.png" alt="" width="1004" height="591" style={{ "--w": "1.7", "--h": "1" } as CSSProperties} loading="lazy" decoding="async" />
       </span>
@@ -130,7 +129,7 @@ export default function AboutPage() {
       </div>
       </li>
 <li className="f-cl__cell" data-ratio="square">
-          <div className="f-cl__in" data-fx-cl-in="">
+          <div className="f-cl__in">
             <span className="f-cl__mark" aria-hidden="true">
               <img className="f-logo" src="/media/portfolio/clients/cmm.png" alt="" width="1000" height="1000" style={{ "--w": "1", "--h": "1" } as CSSProperties} loading="lazy" decoding="async" />
             </span>
@@ -143,7 +142,7 @@ export default function AboutPage() {
           </div>
         </li>
         <li className="f-cl__cell" data-ratio="square">
-          <div className="f-cl__in" data-fx-cl-in="">
+          <div className="f-cl__in">
             <span className="f-cl__mark" aria-hidden="true">
               <img className="f-logo" src="/media/portfolio/clients/infinity-gaming.svg" alt="" width="1000" height="1000" style={{ "--w": "1", "--h": "1" } as CSSProperties} loading="lazy" decoding="async" />
             </span>
@@ -156,7 +155,7 @@ export default function AboutPage() {
           </div>
         </li>
         <li className="f-cl__cell" data-ratio="square">
-          <div className="f-cl__in" data-fx-cl-in="">
+          <div className="f-cl__in">
             <span className="f-cl__mark" aria-hidden="true">
               <img className="f-logo" src="/media/portfolio/clients/urban-sanaa.png" alt="" width="1000" height="1000" style={{ "--w": "1", "--h": "1" } as CSSProperties} loading="lazy" decoding="async" />
             </span>
@@ -176,9 +175,9 @@ export default function AboutPage() {
       <header className="ab-head">
       <h2 className="f-title ab-title2" id="ab-tools">Tools I use</h2>
       </header>
-      <ul className="f-cl" data-fx-cl="">
+      <ul className="f-cl f-cl--tools-hover">
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="Figma" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/fig.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -190,7 +189,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="Illustrator" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/ai.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -202,7 +201,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="After Effects" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/ae.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -214,7 +213,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="Premiere Pro" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/app.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -226,7 +225,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="Blender" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/blend.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -238,7 +237,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="Canva" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/cvs.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -250,7 +249,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="TypeScript" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/typescript.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -262,7 +261,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="JavaScript" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/js.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -274,7 +273,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="HTML5" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/html5.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -286,7 +285,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="CSS3" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/css.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -298,7 +297,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="Tailwind CSS" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/tailwind.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -310,7 +309,7 @@ export default function AboutPage() {
 </div>
 </li>
 <li className="f-cl__cell">
-<div className="f-cl__in" data-fx-cl-in="">
+<div className="f-cl__in">
 <span className="f-cl__mark">
 <span className="f-logo" role="img" aria-label="Framer" style={{ "--w": "1", "--h": "1" } as CSSProperties}>
 <img src="/media/portfolio/tools/framer.svg" alt="" width="64" height="64" loading="lazy" decoding="async" />
@@ -542,7 +541,6 @@ export default function AboutPage() {
       </div>
       </div>
       </section>
-      <ClientsBurn />
     </div>
   );
 }
