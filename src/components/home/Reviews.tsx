@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import FluidBackground from "@/components/effects/FluidBackground";
 import Image from "next/image";
 
 import "./reviews.css";
@@ -50,7 +51,7 @@ export default function Reviews() {
   return (
     <div className="f-kw">
       <div className="f-kw-bg" aria-hidden="true">
-        <div className="f-kw-grain" />
+        <FluidBackground />
       </div>
       <section
         className="f-sec f-rv"

@@ -56,14 +56,14 @@ html.motion-live body:has(>.f-page) [data-tone]{--f-bg:inherit;--f-fg:inherit;--
 /* Keep the service hero below the absolute topbar: .f-grid's padding shorthand is defined later and would otherwise reset this. */
 .sv-hero.sv-hero{padding-top:max(150px,24svh)}
 
-/* Soft purple glow behind the testimonials. */
+/* Animated fluid background behind testimonials */
 .f-kw {
   position: relative;
-  background:
-    radial-gradient(120% 90% at 85% 0%, oklch(from var(--red) l c h / .28), transparent 62%),
-    linear-gradient(180deg, #150729 0%, var(--black) 55%, #0a0113 100%);
+  isolation: isolate;
+  background: #0d0018;
 }
 
+/* Background animation container */
 .f-kw-bg {
   pointer-events: none;
   z-index: 0;
@@ -72,24 +72,9 @@ html.motion-live body:has(>.f-page) [data-tone]{--f-bg:inherit;--f-fg:inherit;--
   overflow: clip;
 }
 
-/* v2's grain image for the kind-words block, fading out at the bottom. */
-.f-kw-grain {
-  background: url(/brand/kind-words-grain-desktop.webp) 0 0 / 100% 100% no-repeat;
-  width: 131.875%;
-  position: absolute;
-  inset: 0 auto 0 -17.2917%;
-  -webkit-mask-image: linear-gradient(#000 0 calc(100% - 120px), #0000 100%);
-  mask-image: linear-gradient(#000 0 calc(100% - 120px), #0000 100%);
-}
-
+/* Keep testimonials above the animation */
 .f-kw > section {
   z-index: 1;
-  background: 0 0;
+  background: transparent;
   position: relative;
-}
-
-@media (max-width: 809.98px) {
-  .f-kw-grain {
-    background-image: url(/brand/kind-words-grain-phone.webp);
-  }
 }
