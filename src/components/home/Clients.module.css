@@ -150,25 +150,25 @@
   transform: none;
 }
 
-.list:not([data-burn]) .inner:is(:hover, :active, :focus-visible) {
+.list:not([data-fx-cl-active]) .inner:is(:hover, :active, :focus-visible) {
   background: var(--cl-lit);
 }
 
-.list:not([data-burn]) .inner:is(:hover, :active, :focus-visible) .cap,
-.list[data-burn] .inner[data-lit] .cap {
+.list:not([data-fx-cl-active]) .inner:is(:hover, :active, :focus-visible) .cap,
+.list[data-fx-cl-active] .inner[data-lit] .cap {
   opacity: 1;
   color: var(--cl-on);
   transition-duration: 0.2s;
   transform: none;
 }
 
-.list:not([data-burn]) .inner:is(:hover, :active, :focus-visible):has(.colour) .mark,
-.list[data-burn] .inner[data-lit]:has(.colour) .mark {
+.list:not([data-fx-cl-active]) .inner:is(:hover, :active, :focus-visible):has(.colour) .mark,
+.list[data-fx-cl-active] .inner[data-lit]:has(.colour) .mark {
   opacity: 0;
 }
 
-.list:not([data-burn]) .inner:is(:hover, :active, :focus-visible) .colour,
-.list[data-burn] .inner[data-lit] .colour {
+.list:not([data-fx-cl-active]) .inner:is(:hover, :active, :focus-visible) .colour,
+.list[data-fx-cl-active] .inner[data-lit] .colour {
   opacity: 1;
 }
 

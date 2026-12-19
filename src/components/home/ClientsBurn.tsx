@@ -160,15 +160,15 @@ export default function ClientsBurn() {
         for (const cell of [...fields.keys()]) stop(cell);
       };
       const apply = (enabled: boolean) => {
-        if (!!controller === enabled) return;
-        if (!enabled) {
-          list.removeAttribute("data-burn");
-          controller?.abort();
-          controller = null;
-          for (const cell of [...fields.keys()]) destroy(cell);
-          return;
-        }
-        list.setAttribute("data-burn", "");
+  if (!!controller === enabled) return;
+  if (!enabled) {
+    list.removeAttribute("data-fx-cl-active");
+    controller?.abort();
+    controller = null;
+    for (const cell of [...fields.keys()]) destroy(cell);
+    return;
+  }
+  list.setAttribute("data-fx-cl-active", "");
         controller = new AbortController();
         const { signal } = controller;
         list.addEventListener("pointerover", onOver, { signal });
